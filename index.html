@@ -1,19 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Lyrics Search App 🎵</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <div class="container">
-        <h1>Lyrics Search App 🎶</h1>
-        <input type="text" id="artistInput" placeholder="Artist Name (e.g. Coldplay)">
-        <input type="text" id="titleInput" placeholder="Song Title (e.g. Yellow)">
-        <button id="searchBtn">Search Lyrics</button>
-        <div id="results"></div>
-    </div>
-
-    <script src="app.js"></script>
-</body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyrics to Haiku</title>
+<link rel="stylesheet" href="styles.css">
+<main class="search-section">
+  <form action="result.html" class="card">
+    <h1>Lyrics to Haiku</h1>
+    <p>Find a song and hear its story in three lines.</p>
+    <label>Artist<input name="artist" placeholder="Artist name" required maxlength="120"></label>
+    <label>Song<input name="title" placeholder="Song title" required maxlength="120"></label>
+    <button>Generate haiku</button>
+    <small>Live mode sends your search to iTunes and lyrics.ovh, then the lyrics to OpenAI. Requires a server key and may incur charges.</small>
+    <a href="result.html?demo=1">Try a sample without an API key →</a>
+  </form>
+</main>
 </html>

@@ -54,3 +54,13 @@ body {
     color: white;
     cursor: pointer;
   }
+* { box-sizing: border-box }
+.card { width: min(100%, 430px); padding: 32px; border-radius: 22px; background: white; color: #142346; line-height: 1.5 }
+.card h1 { margin-top: 0; line-height: 1.15 }
+.card input, .card button, audio { display: block; width: 100%; margin: 6px 0 16px }
+.card input { border: 1px solid #bac3d2 }
+.card button { background: #142346; color: white; font-weight: bold }
+.card a { display: block; margin-top: 24px; color: #364392 }
+.verse { white-space: pre-line; font: 1.25rem/1.6 Georgia, serif }
+#emotions { padding: 0; display: flex; flex-wrap: wrap; gap: 8px; list-style: none }
+#emotions li { background: #f3efff; padding: 4px 10px; border-radius: 16px }
