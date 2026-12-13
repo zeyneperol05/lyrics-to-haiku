@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-mode="demo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Listen to a short melody and read its three-line poem. Explore three interactive samples in English, Turkish and Italian.">
+  <title>Lyrics to Haiku</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 36 32" width="32" aria-hidden="true"><path d="M3 13v6M10 6v20M17 2v28M24 9v14M31 13v6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg> Lyrics to Haiku</div>
+    <a href="https://github.com/zeyneperol05/lyrics-to-haiku">Source code ↗</a>
+  </header>
+  <main>
+    <section class="intro">
+      <div><h1>A song in <em>three lines.</em></h1>
+      <p>Pick a track, play its melody and read the poem.</p></div>
+      <button id="search" hidden>Search songs</button>
+    </section>
+    <form hidden>
+      <label>Artist<input name="artist" maxlength="120" required></label>
+      <label>Song title<input name="title" maxlength="120" required></label>
+      <button>Generate haiku</button>
+      <small>Live search sends song details to lyrics.ovh and iTunes, and lyrics to OpenAI. API charges may apply.</small>
+      <span role="status" id="notice"></span>
+    </form>
+    <nav aria-label="Sample tracks"></nav>
+    <section class="record" aria-label="Selected track">
+      <div class="cover">
+        <div id="art"></div>
+        <div class="player">
+          <button id="play" aria-label="Play melody">▶</button>
+          <div class="song"><strong id="track"></strong><small id="artist"></small></div>
+          <span id="time"></span>
+          <div class="bar"><div id="progress"></div></div>
+        </div>
+      </div>
+      <article>
+        <div class="tools">
+          <span class="eyebrow" id="edition"></span>
+          <div id="languages"><button id="en">English</button><button id="original"></button></div>
+        </div>
+        <div id="poem" aria-live="polite"></div>
+        <div class="bottom">
+          <div class="eyebrow">Emotional palette</div>
+          <ul></ul>
+          <button id="copy">Copy poem</button>
+        </div>
+      </article>
+    </section>
+    <footer><span id="caption">Curated samples · Synthesized audio · No API calls</span><a href="https://github.com/zeyneperol05">Zeynep Erol ↗</a></footer>
+  </main>
+</body>
+</html>

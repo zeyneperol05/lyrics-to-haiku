@@ -8,3 +8,5 @@ Library/
 Temp/
 Logs/
 UserSettings/
+test-results/
+playwright-report/

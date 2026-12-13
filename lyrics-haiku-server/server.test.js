@@ -4,9 +4,9 @@ import { once } from 'node:events';
 
 const request = globalThis.fetch;
 delete process.env.OPENAI_API_KEY;
-const { app } = await import('./server.js');
+const { app } = await import('./dist/server.js');
 process.env.OPENAI_API_KEY = 'test-only';
-const { app: configured } = await import('./server.js?configured');
+const { app: configured } = await import('./dist/server.js?configured');
 
 async function serve(t, api = app) {
   const server = api.listen(0, '127.0.0.1');
@@ -48,4 +48,18 @@ test('keeps provider errors private', async t => {
   const response = await post(await serve(t, configured), 'rain');
   assert.equal(response.status, 502);
   assert.deepEqual(await response.json(), { error: 'Generation failed' });
+});
+
+test('rejects malformed or out-of-range model scores', async t => {
+  const { parsePoem } = await import('./dist/client/poem.js');
+  for (const emotions of [null, {}, [], { joy: -0.1 }, { calm: 1.5 }, { hope: '0.1' }]) {
+    assert.throws(() => parsePoem({haiku_english: 'rain', emotions}));
+  }
+});
+
+test('deduplicates translations and ranks emotions', async () => {
+  const { parsePoem, strongest } = await import('./dist/client/poem.js');
+  const poem = parsePoem({haiku_english:'rain', haiku_original:' rain ', emotions:{joy:.2, hope:.6}});
+  assert.equal(poem.haiku_original, null);
+  assert.deepEqual(strongest(poem.emotions), [['hope', .6], ['joy', .2]]);
 });

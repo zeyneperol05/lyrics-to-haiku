@@ -1,11 +1,13 @@
 {
   "name": "lyrics-haiku-server",
   "version": "1.0.0",
-  "main": "server.js",
+  "main": "dist/server.js",
   "type": "module",
   "scripts": {
-    "test": "node --test",
-    "start": "node server.js"
+    "test": "npm run build && node --test server.test.js",
+    "start": "npm run build && node dist/server.js",
+    "build": "tsc && cp src/client/index.html src/client/styles.css dist/client/",
+    "e2e": "npm run build && playwright test"
   },
   "keywords": [],
   "author": "",
@@ -13,5 +15,14 @@
   "description": "",
   "dependencies": {
     "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

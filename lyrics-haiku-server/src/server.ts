@@ -5,10 +5,13 @@ import { resolve } from 'node:path';
 export const app = express();
 const key = process.env.OPENAI_API_KEY;
 const port = Number(process.env.PORT || 3000);
-for (const file of ['index.html', 'result.html', 'styles.css', 'app.js']) {
-  app.get(file === 'index.html' ? '/' : '/' + file, (_, res) =>
-    res.sendFile(fileURLToPath(new URL('../' + file, import.meta.url))));
-}
+import { readFileSync } from 'node:fs';
+import { parsePoem } from './client/poem.js';
+
+const page = readFileSync(new URL('./client/index.html', import.meta.url), 'utf8');
+app.get(['/', '/index.html', '/result.html'], (_, res) =>
+  res.send(page.replace('data-mode="demo"', 'data-mode="local"')));
+app.use(express.static(fileURLToPath(new URL('./client/', import.meta.url)), { index: false }));
 app.get('/ready', (_, res) => res.status(key ? 200 : 503).json({ ready: Boolean(key) }));
 app.post('/generate-haiku', express.json({ limit: '64kb' }), async (req, res) => {
   const lyrics = req.body?.lyrics;
@@ -31,17 +34,14 @@ app.post('/generate-haiku', express.json({ limit: '64kb' }), async (req, res) =>
       })
     });
     if (!response.ok) throw new Error();
-    const data = await response.json();
-    const { haiku_english, haiku_original, emotions } = JSON.parse(data.choices[0].message.content);
-    if (typeof haiku_english !== 'string' || !haiku_english.trim() ||
-        (haiku_original != null && typeof haiku_original !== 'string') ||
-        !emotions || typeof emotions !== 'object' || Array.isArray(emotions) ||
-        !Object.values(emotions).every(x => Number.isFinite(x) && x >= 0 && x <= 1)) throw new Error();
-    res.json({ haiku_english, haiku_original: haiku_original === haiku_english ? null : haiku_original, emotions });
+    const data = await response.json() as { choices?: { message?: { content?: string } }[] };
+    const content = data.choices?.[0]?.message?.content;
+    if (!content) throw new Error('Missing poem');
+    res.json(parsePoem(JSON.parse(content)));
   } catch {
     res.status(502).json({ error: 'Generation failed' });
   }
 });
-if (resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   app.listen(port, '127.0.0.1', () => console.log('http://127.0.0.1:' + port));
 }
