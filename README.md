@@ -2,6 +2,8 @@
 
 Turn a song into a three-line poem. Search by artist and title to get an English haiku, a second version in the song’s language when applicable, and up to five emotion scores. A short audio preview appears when iTunes has one.
 
+![Sample haiku with three emotion scores](sample.png)
+
 ## Try it without a key
 
 Use Node.js 22 or later with npm. From the repository root, run

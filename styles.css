@@ -64,3 +64,5 @@ body {
 .verse { white-space: pre-line; font: 1.25rem/1.6 Georgia, serif }
 #emotions { padding: 0; display: flex; flex-wrap: wrap; gap: 8px; list-style: none }
 #emotions li { background: #f3efff; padding: 4px 10px; border-radius: 16px }
+
+audio[hidden] { display: none }
